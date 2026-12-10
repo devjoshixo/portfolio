@@ -358,9 +358,15 @@
         entries.forEach(function (entry) {
           if (entry.isIntersecting) setActive(entry.target.id);
         });
-      }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+      }, { rootMargin: '-18% 0px -55% 0px', threshold: 0 });
 
       sections.forEach(function (sec) { observer.observe(sec); });
+
+      window.addEventListener('scroll', function () {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          setActive(sections[sections.length - 1].id);
+        }
+      }, { passive: true });
     })();
   </script>
 </body>

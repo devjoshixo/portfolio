@@ -1,13 +1,14 @@
 :root {
-  --bg: #fcfcfb;
-  --surface-tint: #f4f3ef;
-  --rule: #ecebe8;
-  --rule-strong: #d6d4ce;
-  --ink: #111111;
-  --body: #3d3d3d;
-  --muted: #6e6e6e;
-  --accent: #1d4ed8;
-  --accent-hover: #1e40af;
+  --bg: #08090c;
+  --surface: #101318;
+  --surface-2: #151a22;
+  --rule: #1e2430;
+  --rule-strong: #2d3646;
+  --ink: #eef2f6;
+  --body: #b8c1ce;
+  --muted: #8d98a8;
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
 
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -25,14 +26,15 @@
 html {
   scroll-behavior: smooth;
   background-color: var(--bg);
+  color-scheme: dark;
 }
 
 body {
   background-color: var(--bg);
   color: var(--body);
   font-family: var(--font-sans);
-  font-size: 16.5px;
-  line-height: 1.72;
+  font-size: 16px;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -53,37 +55,42 @@ a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 3px;
+  border-radius: 4px;
 }
 
 code {
   font-family: var(--font-mono);
   font-size: 0.85em;
-  background: var(--surface-tint);
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
   color: var(--ink);
   padding: 1px 5px;
-  border-radius: 3px;
+  border-radius: 4px;
 }
 
 /* ==========================================================================
-   Asymmetric 2-Pane Layout (Sticky Left Rail + Editorial Reading Column)
+   Asymmetric 2-Pane Dark Layout (Sticky Left Rail + Boxed Reading Column)
    ========================================================================== */
 
 .page {
-  max-width: 1040px;
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 64px 32px 112px;
+  padding: 52px 28px 104px;
   display: grid;
-  grid-template-columns: 276px minmax(0, 64ch);
+  grid-template-columns: 296px minmax(0, 66ch);
   justify-content: space-between;
-  gap: 64px;
+  gap: 52px;
 }
 
 /* Left Sticky Rail */
 .rail {
   position: sticky;
-  top: 56px;
+  top: 40px;
   align-self: start;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 24px;
 }
 
 .rail-name {
@@ -98,20 +105,20 @@ code {
 .rail-role {
   margin-top: 6px;
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--muted);
 }
 
 .rail-bio {
-  margin-top: 18px;
+  margin-top: 16px;
   font-size: 14.5px;
   line-height: 1.62;
   color: var(--body);
 }
 
 .rail-nav {
-  margin-top: 28px;
-  padding-top: 20px;
+  margin-top: 22px;
+  padding-top: 18px;
   border-top: 1px solid var(--rule);
   display: flex;
   flex-direction: column;
@@ -122,8 +129,8 @@ code {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 6px 0 6px 12px;
-  margin-left: -12px;
+  padding: 6px 10px;
+  border-radius: 0 6px 6px 0;
   border-left: 2px solid transparent;
   font-size: 14px;
   font-weight: 500;
@@ -133,12 +140,13 @@ code {
 
 .rail-nav a:hover {
   color: var(--ink);
-  border-left-color: var(--rule-strong);
+  background: var(--surface-2);
   text-decoration: none;
 }
 
 .rail-nav a[aria-current="location"] {
   color: var(--ink);
+  background: var(--surface-2);
   border-left-color: var(--accent);
 }
 
@@ -154,55 +162,57 @@ code {
 }
 
 .rail-actions {
-  margin-top: 28px;
-  padding-top: 22px;
+  margin-top: 20px;
+  padding-top: 18px;
   border-top: 1px solid var(--rule);
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
 .action-primary,
 .action-secondary {
+  flex: 1 1 130px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 13px;
-  font-size: 13.5px;
+  white-space: nowrap;
+  padding: 8px 12px;
+  font-size: 13px;
   font-weight: 500;
-  border-radius: 4px;
+  border-radius: 6px;
   text-decoration: none !important;
 }
 
 .action-primary {
   background: var(--ink);
-  color: var(--bg);
+  color: #08090c;
   border: 1px solid var(--ink);
 }
 
 .action-primary:hover {
   background: var(--accent);
   border-color: var(--accent);
-  color: #ffffff;
+  color: #08090c;
 }
 
 .action-secondary {
-  background: transparent;
+  background: var(--surface-2);
   color: var(--ink);
   border: 1px solid var(--rule-strong);
 }
 
 .action-secondary:hover {
-  border-color: var(--ink);
-  color: var(--ink);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .rail-links {
-  margin-top: 18px;
+  margin-top: 16px;
   display: flex;
   flex-wrap: wrap;
   gap: 6px 14px;
-  font-size: 13.5px;
+  font-size: 13px;
 }
 
 .rail-links a {
@@ -214,7 +224,7 @@ code {
 }
 
 /* ==========================================================================
-   Right Reading Column
+   Right Reading Column (Boxed Blocks on Deep Dark Canvas)
    ========================================================================== */
 
 .main {
@@ -222,10 +232,10 @@ code {
 }
 
 .section {
-  padding-top: 56px;
-  margin-top: 56px;
+  padding-top: 40px;
+  margin-top: 44px;
   border-top: 1px solid var(--rule);
-  scroll-margin-top: 48px;
+  scroll-margin-top: 40px;
 }
 
 .section:first-child {
@@ -241,79 +251,93 @@ code {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .lead-heading {
   font-family: var(--font-serif);
-  font-size: clamp(30px, 4vw, 38px);
+  font-size: clamp(29px, 4vw, 36px);
   font-weight: 500;
   line-height: 1.18;
   letter-spacing: -0.02em;
   color: var(--ink);
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 .section-heading {
   font-family: var(--font-serif);
-  font-size: 28px;
+  font-size: 26px;
   font-weight: 500;
   line-height: 1.22;
   letter-spacing: -0.015em;
   color: var(--ink);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .section-intro {
   color: var(--muted);
-  font-size: 15.5px;
-  margin-bottom: 32px;
+  font-size: 15px;
+  margin-bottom: 24px;
+}
+
+.prose {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 20px 24px;
 }
 
 .prose p {
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .prose p:last-child {
   margin-bottom: 0;
 }
 
-/* Quiet Inline Proof Strip */
+/* Metric Boxes */
 .proof-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px 24px;
-  padding: 16px 0;
-  margin: 24px 0;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
+  gap: 10px;
+  margin: 18px 0 0;
 }
 
 .proof-item {
   min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 13px 14px;
 }
 
 .proof-value {
-  font-family: var(--font-mono);
-  font-size: 16px;
-  font-weight: 500;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
   color: var(--ink);
   line-height: 1.3;
 }
 
 .proof-label {
-  margin-top: 4px;
-  font-size: 13px;
+  margin-top: 5px;
+  font-size: 12.5px;
   line-height: 1.45;
   color: var(--muted);
 }
 
-/* Experience & Systems Entries (Open Typography, No Boxes) */
+/* Experience & Systems Boxes */
+.role-block {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 24px 26px;
+}
+
 .role-block + .role-block {
-  margin-top: 48px;
-  padding-top: 40px;
-  border-top: 1px solid var(--rule);
+  margin-top: 20px;
 }
 
 .role-header {
@@ -322,11 +346,13 @@ code {
   justify-content: space-between;
   align-items: baseline;
   gap: 4px 16px;
-  margin-bottom: 24px;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--rule);
 }
 
 .role-title {
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--ink);
@@ -339,16 +365,21 @@ code {
 
 .role-dates {
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--muted);
 }
 
-.entry {
-  margin-bottom: 34px;
+.role-block .entry {
+  padding-top: 20px;
+  margin-top: 20px;
+  margin-bottom: 0;
+  border-top: 1px solid var(--rule);
 }
 
-.entry:last-child {
-  margin-bottom: 0;
+.role-block .entry:first-of-type {
+  padding-top: 0;
+  margin-top: 0;
+  border-top: none;
 }
 
 .entry-head {
@@ -361,7 +392,7 @@ code {
 }
 
 .entry-title {
-  font-size: 17.5px;
+  font-size: 17px;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--ink);
@@ -376,7 +407,7 @@ code {
 
 .entry-meta {
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--muted);
   margin-bottom: 12px;
 }
@@ -389,38 +420,55 @@ code {
   margin-bottom: 0;
 }
 
-/* Systems divider rhythm */
+/* Individual System Boxes */
 .system-entry {
-  padding-top: 32px;
-  margin-top: 32px;
-  border-top: 1px solid var(--rule);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 22px 24px;
+  margin-bottom: 16px;
+  transition: border-color 0.15s ease;
 }
 
-.system-entry:first-of-type {
-  padding-top: 0;
-  margin-top: 0;
-  border-top: none;
+.system-entry:hover {
+  border-color: var(--rule-strong);
+}
+
+.system-entry:last-of-type {
+  margin-bottom: 0;
 }
 
 .system-entry .proof-strip {
   margin: 14px 0 16px;
-  padding: 12px 0;
 }
 
-/* Writing List */
+.system-entry .proof-item {
+  background: var(--surface-2);
+  border-color: var(--rule-strong);
+  padding: 12px 14px;
+}
+
+/* Writing Boxes */
 .writing-item {
-  padding: 24px 0;
-  border-top: 1px solid var(--rule);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 14px;
+  transition: border-color 0.15s ease;
 }
 
-.writing-item:first-of-type {
-  padding-top: 4px;
-  border-top: none;
+.writing-item:hover {
+  border-color: var(--rule-strong);
+}
+
+.writing-item:last-of-type {
+  margin-bottom: 0;
 }
 
 .writing-meta {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--muted);
   margin-bottom: 6px;
 }
@@ -428,7 +476,7 @@ code {
 .writing-title {
   display: inline-block;
   font-family: var(--font-serif);
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 500;
   line-height: 1.3;
   color: var(--ink);
@@ -440,13 +488,16 @@ code {
 }
 
 .writing-summary {
-  font-size: 15.5px;
+  font-size: 15px;
   color: var(--body);
 }
 
-/* Specification List (Stack & Education) */
+/* Specification Box (Stack & Education) */
 .spec-list {
-  border-top: 1px solid var(--rule);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 6px 24px;
 }
 
 .spec-row {
@@ -457,24 +508,28 @@ code {
   border-bottom: 1px solid var(--rule);
 }
 
+.spec-row:last-child {
+  border-bottom: none;
+}
+
 .spec-row dt {
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--muted);
   padding-top: 2px;
 }
 
 .spec-row dd {
-  font-size: 15.5px;
+  font-size: 15px;
   color: var(--ink);
 }
 
 /* Footer */
 .col-footer {
-  margin-top: 64px;
-  padding-top: 24px;
+  margin-top: 56px;
+  padding-top: 22px;
   border-top: 1px solid var(--rule);
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--muted);
   display: flex;
   flex-wrap: wrap;
@@ -496,36 +551,29 @@ code {
 
 @media (max-width: 919px) {
   .page {
-    grid-template-columns: minmax(0, 64ch);
+    grid-template-columns: minmax(0, 66ch);
     justify-content: center;
-    gap: 40px;
-    padding: 36px 22px 84px;
+    gap: 36px;
+    padding: 28px 20px 76px;
   }
 
   .rail {
     position: static;
-    padding-bottom: 28px;
-    border-bottom: 1px solid var(--rule);
   }
 
   .rail-nav {
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 8px 18px;
-    margin-top: 22px;
-    padding-top: 16px;
+    gap: 6px 10px;
+    margin-top: 18px;
+    padding-top: 14px;
   }
 
   .rail-nav a {
-    padding: 4px 0;
-    margin-left: 0;
+    padding: 5px 10px;
+    border-radius: 6px 6px 0 0;
     border-left: none;
     border-bottom: 2px solid transparent;
-  }
-
-  .rail-nav a:hover {
-    border-left-color: transparent;
-    border-bottom-color: var(--rule-strong);
   }
 
   .rail-nav a[aria-current="location"] {
@@ -534,14 +582,29 @@ code {
   }
 }
 
+@media (max-height: 620px) {
+  .rail {
+    position: static;
+  }
+}
+
 @media (max-width: 600px) {
   body {
-    font-size: 16px;
+    font-size: 15.5px;
+  }
+
+  .prose,
+  .role-block,
+  .system-entry,
+  .writing-item,
+  .spec-list {
+    padding-left: 18px;
+    padding-right: 18px;
   }
 
   .proof-strip {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 10px;
   }
 
   .spec-row {
