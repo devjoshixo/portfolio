@@ -3,88 +3,250 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dev Joshi — Systems & Backend Engineer</title>
-  <meta name="description" content="Personal engineering blog and portfolio of Dev Joshi. High-concurrency systems, spatial indexing, Go, and distributed backend architecture.">
+  <title>Dev Joshi — Full Stack &amp; Backend Developer</title>
+  <meta name="description" content="Dev Joshi — Full Stack & Backend Developer (TypeScript, Node.js, React, Go, PostgreSQL/MySQL). Production work stories, benchmarked Go systems, resume, and technical notes.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="container">
-    <header>
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <span style="font-family:var(--font-mono); font-size:13px; color:#ff6600; font-weight:700; letter-spacing:1px;">DEV JOSHI // SYSTEMS & BACKEND</span>
-        <span style="font-family:var(--font-mono); font-size:12px; color:var(--text-dim);">DELHI NCR</span>
-      </div>
-      <h1 class="intro-title">Engineering at the edge of concurrency.</h1>
-      <p class="intro-subtitle">
-        Building high-throughput backends in Go, distributed state machines, and lock-striped in-memory indexes. Writing post-mortems on where abstractions fail under load.
+    <div class="topbar">
+      <a href="#top" class="brand">DEV JOSHI <span class="brand-loc">/ DELHI NCR</span></a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#systems">Systems</a>
+        <a href="#resume">Resume</a>
+        <a href="#writing">Writing</a>
+        <a href="Dev_Joshi_Resume.pdf" target="_blank" rel="noopener noreferrer">PDF &nearr;</a>
+      </nav>
+    </div>
+
+    <header id="top">
+      <div class="intro-kicker">Full Stack &amp; Backend Developer · Go · TypeScript · Node.js · PostgreSQL</div>
+      <h1 class="intro-title">Building web systems and proving where they break under load.</h1>
+      <p class="intro-copy">
+        I work across TypeScript, Node.js, React, and Go. Most of the production bugs I have had to chase shared the same pattern: code that passed on one request broke once real schedules, third-party API limits, or concurrent writes hit it.
+      </p>
+      <p class="intro-copy">
+        At Founderscart (May 2025 – Oct 2026), I owned an appointment scheduling engine, four CRM integrations, payment locking, and a WebRTC Chrome softphone end to end. Outside work, I write and benchmark Go backends against retries, race conditions, and memory churn.
       </p>
 
-      <div class="social-links">
-        <a href="https://github.com/devjoshixo" target="_blank" class="social-link">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-          GitHub
-        </a>
-        <a href="https://linkedin.com/in/devjoshixo" target="_blank" class="social-link">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-          LinkedIn
-        </a>
-        <a href="mailto:djoshi923@gmail.com" class="social-link">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-          Email
-        </a>
+      <div class="action-row">
+        <a href="Dev_Joshi_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary">Open Resume PDF &nearr;</a>
+        <a href="Dev_Joshi_Resume.pdf" download class="btn-secondary">Download PDF</a>
+        <a href="https://github.com/devjoshixo" target="_blank" rel="noopener noreferrer" class="link-inline">GitHub</a>
+        <a href="https://www.linkedin.com/in/dev-joshi-1a06601b2" target="_blank" rel="noopener noreferrer" class="link-inline">LinkedIn</a>
+        <a href="mailto:djoshi923@gmail.com" class="link-inline">djoshi923@gmail.com</a>
       </div>
     </header>
 
-    <!-- Featured Projects -->
-    <section>
-      <div class="section-title">FEATURED SYSTEMS</div>
-
-      <!-- Project 1: Holdfast -->
-      <div class="project-card">
-        <div class="project-header">
-          <span class="project-name">Holdfast</span>
-          <div class="project-links">
-            <a href="https://github.com/devjoshixo/holdfast" target="_blank">Code &rarr;</a>
-          </div>
-        </div>
-        <div class="metric-tag">✓ 1,677 req/s · Zero Double-Bookings · p95 49.37ms</div>
-        <p class="project-desc">
-          High-concurrency ticket reservation engine built to prove multi-instance correctness under sudden flash sales. Uses atomic compare-and-swap (CAS) queries and zero-allocation buffered channel admission control (<code>chan struct{}</code>) to shed overload with <code>429 + Retry-After</code> without exhausting Postgres connection pools.
-        </p>
-        <div class="tech-tags">
-          <span class="tech-tag">Go</span>
-          <span class="tech-tag">PostgreSQL</span>
-          <span class="tech-tag">Docker Compose</span>
-          <span class="tech-tag">Nginx</span>
-          <span class="tech-tag">k6</span>
-        </div>
+    <section id="work">
+      <div class="section-head">
+        <h2 class="section-title">Production Work</h2>
+        <span class="section-note">Constraint &rarr; What broke &rarr; Verified fix</span>
       </div>
 
-      <!-- Project 2: Hermes -->
-      <div class="project-card">
-        <div class="project-header">
-          <span class="project-name">Hermes</span>
-          <div class="project-links">
-            <a href="https://github.com/devjoshixo/hermes" target="_blank">Code &rarr;</a>
+      <div class="entry-list">
+        <article class="entry">
+          <div class="entry-meta">
+            <span class="entry-org">Founderscart · Delhi</span>
+            May 2025 – Oct 2026
+            <span class="entry-stack">Node.js · Express · Next.js · MySQL · Redis · Docker</span>
           </div>
-        </div>
-        <div class="metric-tag">⚡ 64-Way Lock Striping · Uber H3 · Sub-5ms Updates</div>
-        <p class="project-desc">
-          Geospatial dispatch and matching engine handling 10,000 live moving agents. Converts continuous GPS streams into 64-bit integer H3 hexagonal cells and eliminates global mutex contention via dual-sharded memory partitions, enabling concurrent <code>k-ring</code> radius search.
-        </p>
-        <div class="tech-tags">
-          <span class="tech-tag">Go</span>
-          <span class="tech-tag">Uber H3</span>
-          <span class="tech-tag">Lock Striping</span>
-          <span class="tech-tag">WebSockets</span>
-          <span class="tech-tag">Spatial Indexing</span>
-        </div>
+          <div class="entry-body">
+            <h3>Appointment Scheduling Engine</h3>
+            <p>
+              Even if a service lists itself as 24/7, free slots depend on the workers attached to it and bookings those workers already hold under other services. The worker is the unit of contention, not the service.
+            </p>
+            <p>
+              Generating candidate slots and querying inside the loop created 30 raw SQL queries per month-view load. I replaced that loop with one batched month fetch and matched availability in memory, plus write-time revalidation on booking writes.
+            </p>
+            <div class="proof-line">30 SQL queries &rarr; 1 batched pass · 3.8s &rarr; 85–160ms warm (~2s cold)</div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-meta">
+            <span class="entry-org">Founderscart · Delhi</span>
+            May 2025 – Oct 2026
+            <span class="entry-stack">TypeScript · Fastify · Drizzle ORM · MariaDB · Vitest</span>
+          </div>
+          <div class="entry-body">
+            <h3>Enterprise CRM Sync &amp; 8% Silent Call-Loss Fix</h3>
+            <p>
+              Shipped click-to-dial and screen-pop across Zoho (enterprise production), Salesforce Open CTI, Pipedrive, and monday.com. Client-side browser sync stopped whenever no tab stayed open, so I moved sync into a 60s server-side worker and isolated a 20-row cursor ceiling per family.
+            </p>
+            <p>
+              When 279 of 3,237 calls quietly disappeared from CRM logs, checking timestamps showed pre-hangup records were sending future <code>start + duration</code> values that Zoho rejected. Added an end-time hold gate before syncing.
+            </p>
+            <div class="proof-line">241/241 dropped records vs 0 of 2,024 synced matched the pre-hangup timestamp split (8% loss stopped)</div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-meta">
+            <span class="entry-org">Founderscart · Delhi</span>
+            May 2025 – Oct 2026
+            <span class="entry-stack">Node.js · Express · MySQL · Stripe · React Native</span>
+          </div>
+          <div class="entry-body">
+            <h3>Transactional Delivery Payments</h3>
+            <p>
+              Serialized Stripe authorize-then-capture against concurrent order cancellation on a multi-store delivery platform using <code>SELECT ... FOR UPDATE</code>. Committed paid state inside DB transactions while keeping Stripe HTTP calls external with an expiry sweeper.
+            </p>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-meta">
+            <span class="entry-org">Founderscart · Delhi</span>
+            May 2025 – Oct 2026
+            <span class="entry-stack">WebRTC · Chrome MV3 · C++/PJSIP · Shopify API</span>
+          </div>
+          <div class="entry-body">
+            <h3>WebRTC Softphone &amp; Storefront Delivery</h3>
+            <p>
+              CRMs without a native telephony widget left no UI to embed a softphone, so I built and published a Chrome Web Store MV3 extension intercepting <code>tel:</code> and <code>callto:</code> links inside third-party frames. Also overturned an Apple App Store rejection with a sandbox entitlement proof isolating native PJSIP sockets, and shipped an embedded Shopify webhook app (203 Vitest specs).
+            </p>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-meta">
+            <span class="entry-org">Bootstrap Digital Solutions</span>
+            Oct 2023 – Jan 2024<br>Nov 2022 – Feb 2023
+            <span class="entry-stack">MERN · Docker · Nginx · GitHub Actions</span>
+          </div>
+          <div class="entry-body">
+            <h3>Client Platforms &amp; 1M+ Lead Pipeline (Part-time)</h3>
+            <p>
+              Led a 4-developer team shipping a course, client-tracking, and merchandise platform on Digital Ocean with Docker, Nginx, and GitHub Actions. Earlier maintained a 1M+ record lead pipeline in Node.js and AppScript with automated WhatsApp workflows.
+            </p>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- Technical Writing / Essays -->
-    <section>
-      <div class="section-title">POST-MORTEMS & WRITING</div>
+    <section id="systems">
+      <div class="section-head">
+        <h2 class="section-title">Systems Built &amp; Benchmarked</h2>
+        <span class="section-note">Open-source Go &amp; TypeScript projects</span>
+      </div>
+
+      <div class="entry-list">
+        <article class="entry">
+          <div class="entry-meta">
+            <span class="entry-org">Holdfast</span>
+            Sep 2026 – Nov 2026
+            <span class="entry-stack">Go · PostgreSQL 16 · Nginx · Docker · k6</span>
+          </div>
+          <div class="entry-body">
+            <h3>
+              Booking Engine Under Contention
+              <a href="https://github.com/devjoshixo/holdfast" target="_blank" rel="noopener noreferrer" class="entry-link">github.com/devjoshixo/holdfast &rarr;</a>
+            </h3>
+            <p>
+              Benchmarked compare-and-swap (CAS), unique constraints, and pessimistic row locks across 30,000 skewed requests to map where they cross over. Row locks led at 10k seats (2.63s p99) but degraded to 3.77s at 10 seats, while CAS dropped from 4.67s to 2.03s via single-read exit.
+            </p>
+            <div class="proof-line">1,677 req/s across 8,423 requests · 49.37ms p95 · 1,000 retry pairs &amp; 3 Go replicas · 0 double-sold seats</div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-meta">
+            <span class="entry-org">Hermes</span>
+            Nov 2026
+            <span class="entry-stack">Go · WebSockets · Uber H3 · Race Detector</span>
+          </div>
+          <div class="entry-body">
+            <h3>
+              Geospatial Dispatch &amp; Matching Engine
+              <a href="https://github.com/devjoshixo/Hermes" target="_blank" rel="noopener noreferrer" class="entry-link">github.com/devjoshixo/Hermes &rarr;</a>
+            </h3>
+            <p>
+              Built an Uber H3 (Res 8) spatial index with 64-way lock striping (<code>cell &amp; 63</code>) and strict lock ordering, plus timestamp-fenced stale ping rejection. Decoupled WebSocket ingestion behind a 16-worker channel and 512B buffers, then wired atomic CAS matching, <code>singleflight</code>, and a 15s reaper for async <code>202</code> dispatch.
+            </p>
+            <div class="proof-line">100,000 concurrent hops under -race (0 races) · 87.5% RAM drop (~80 MB &rarr; ~10 MB / 10k conns) · 50-vs-50 matched 1:1</div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-meta">
+            <span class="entry-org">Go Rate Limiter</span>
+            Dec 2026
+            <span class="entry-stack">Go 1.23 · net/http · Stdlib Only</span>
+          </div>
+          <div class="entry-body">
+            <h3>
+              HTTP Sliding Log, Token Bucket &amp; Bounded LRU
+              <a href="https://github.com/devjoshixo/Go-Rate-Limiter" target="_blank" rel="noopener noreferrer" class="entry-link">github.com/devjoshixo/Go-Rate-Limiter &rarr;</a>
+            </h3>
+            <p>
+              Implemented <code>SlidingLog</code> and integer-nanosecond <code>TokenBucket</code> limiters sharing a 1M-cap intrusive <code>lruMap[V]</code>. Rejected <code>429</code> calls refresh MRU so flooders cannot evict neighbors, and backward clock jumps freeze refills without granting phantom tokens. TCP middleware stacks IP and JSON email limits with body restoration.
+            </p>
+            <div class="proof-line">100.0% statement coverage under -race · 0 allocs/op steady hits · +0.00–0.05 MB heap over 200k unique IPs</div>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="entry-meta">
+            <span class="entry-org">Interview Prep Kit</span>
+            2026
+            <span class="entry-stack">Next.js · TypeScript · MongoDB · Vitest</span>
+          </div>
+          <div class="entry-body">
+            <h3>
+              Deterministic LLM Extraction Pipeline
+              <a href="https://interview-prep-kit-sigma.vercel.app" target="_blank" rel="noopener noreferrer" class="entry-link">Live app &rarr;</a>
+            </h3>
+            <p>
+              Enforces deterministic rules over structured LLM JSON (snippet grounding and set-difference gap checks), with provider swapping, SSRF-guarded <code>cheerio</code> scraping, and 61 unit tests using injected fakes.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="resume">
+      <div class="section-head">
+        <h2 class="section-title">Resume Snapshot &amp; Stack</h2>
+        <span class="section-note"><a href="Dev_Joshi_Resume.pdf" target="_blank" rel="noopener noreferrer">Full 1-page PDF &nearr;</a></span>
+      </div>
+
+      <table class="spec-table">
+        <tbody>
+          <tr>
+            <th>Languages</th>
+            <td>Go, TypeScript, JavaScript, SQL, C++</td>
+          </tr>
+          <tr>
+            <th>Backend &amp; Web</th>
+            <td>Node.js, Express, Fastify, Next.js, React, React Native, REST APIs, WebSockets, Webhooks</td>
+          </tr>
+          <tr>
+            <th>Databases &amp; ORMs</th>
+            <td>PostgreSQL, MySQL, MariaDB, MongoDB, Redis, Drizzle ORM, Prisma</td>
+          </tr>
+          <tr>
+            <th>Infra &amp; Testing</th>
+            <td>Docker, Nginx, Digital Ocean, GitHub Actions CI/CD, Vitest, k6, Go <code>-race</code></td>
+          </tr>
+          <tr>
+            <th>Integrations</th>
+            <td>Stripe, Shopify API, Salesforce Open CTI, Zoho, WebRTC, SIP / PJSIP, Chrome Extensions (MV3)</td>
+          </tr>
+          <tr>
+            <th>Education</th>
+            <td>B.Tech in Electrical &amp; Electronics Engineering — MAIT, Delhi (2024)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="writing">
+      <div class="section-head">
+        <h2 class="section-title">Technical Notes</h2>
+        <span class="section-note">Debugging notes &amp; engineering writeups</span>
+      </div>
 
       <div class="article-item">
         <div class="article-date">NOV 2026 · 6 MIN READ</div>
@@ -92,7 +254,7 @@
           Why 3,000 Writes/Sec Breaks a Single Mutex: Lock Striping and H3 in Go
         </a>
         <p class="article-summary">
-          A single <code>sync.RWMutex</code> works fine in tutorials, but collapses under 3,000 GPS writes/sec. How write-preference causes lock starvation, why H3 64-bit integers beat lat/lng trigonometry, and how 64-way dual sharding drops contention by 98.4%.
+          Why a single <code>sync.RWMutex</code> stalls under 3,000 GPS updates/sec, how 64-bit Uber H3 cells replace runtime Haversine math, and how 64-way lock striping isolates contention.
         </p>
       </div>
 
@@ -102,14 +264,14 @@
           The Pedigree Gap: What MIT CS Actually Teaches vs Tier-2 Reality
         </a>
         <p class="article-summary">
-          The difference between elite CS graduates and self-taught/tier-2 engineers isn't intellect or resources—it is adversarial test harnesses. A breakdown of why college tags expire after 2 years and the 4-part proof-of-work signature that bypasses credential gates.
+          Notes on why adversarial tests, failure injection, and measurable invariants matter more than college labels after two years of shipping production software.
         </p>
       </div>
     </section>
 
     <footer>
-      <span>Dev Joshi &copy; 2026</span>
-      <span>Built with pure HTML & CSS. Zero framework bloat.</span>
+      <span>Dev Joshi · Delhi, India · <a href="mailto:djoshi923@gmail.com">djoshi923@gmail.com</a></span>
+      <span><a href="Dev_Joshi_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a> · Updated Dec 2026</span>
     </footer>
   </div>
 </body>
