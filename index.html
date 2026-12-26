@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dev Joshi — Full Stack &amp; Backend Developer</title>
-  <meta name="description" content="Dev Joshi, Full Stack and Backend Developer in Delhi NCR. TypeScript, Node.js, React, Go, PostgreSQL/MySQL systems, benchmarks, resume, and technical notes.">
+  <title>Dev Joshi — Backend &amp; Full Stack Developer</title>
+  <meta name="description" content="Dev Joshi, Backend and Full-Stack Developer (1.8 YOE) in Delhi NCR. TypeScript, Node.js, React, Go, PostgreSQL/MySQL/SQLite systems, benchmarks, resume, and technical notes.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
@@ -13,14 +13,38 @@
 <body>
   <div class="page">
     <aside class="rail">
-      <div class="rail-name">Dev Joshi</div>
-      <div class="rail-role">Full Stack &amp; Backend · Delhi NCR</div>
+      <div class="rail-identity">
+        <div class="rail-avatar" title="Add assets/portrait.jpg to replace monogram">
+          <span class="rail-monogram" aria-hidden="true">DJ</span>
+          <img
+            src="assets/portrait.jpg"
+            alt="Dev Joshi"
+            width="64"
+            height="64"
+            loading="eager"
+            decoding="async"
+            onerror="this.remove()"
+          >
+        </div>
+        <div class="rail-title-group">
+          <div class="rail-name">Dev Joshi</div>
+          <div class="rail-role">Backend &amp; Full-Stack · Delhi NCR</div>
+        </div>
+      </div>
+
+      <div class="status-pill" aria-label="Availability status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>OPEN TO ROLES · BACKEND / FULL STACK</span>
+      </div>
+
       <p class="rail-bio">
-        I build TypeScript, Node.js, React, and SQL systems for production teams. Outside work, I write Go backends and test them against retries, races, and overload.
+        I build TypeScript, Node.js, React, and SQL systems in production. Outside work, I write Go backends and test them against lock contention, process crashes, and burst traffic.
       </p>
 
+      <div class="rail-specs">1.8 YOE · TS / Node / Go · SQL / Redis</div>
+
       <nav class="rail-nav" aria-label="Page sections">
-        <a href="#story" aria-current="location"><span class="nav-num">01</span> Story</a>
+        <a href="#story" aria-current="location"><span class="nav-num">01</span> Overview</a>
         <a href="#experience"><span class="nav-num">02</span> Experience</a>
         <a href="#systems"><span class="nav-num">03</span> Systems</a>
         <a href="#writing"><span class="nav-num">04</span> Writing</a>
@@ -42,28 +66,28 @@
     <main class="main">
       <section id="story" class="section">
         <div class="section-kicker">01 · Overview</div>
-        <h1 class="lead-heading">Production web software, and Go services tested under contention.</h1>
+        <h1 class="lead-heading">Production web software, and Go services tested under failure.</h1>
         <div class="prose">
           <p>
-            Over the past two years in Delhi NCR, I owned scheduling, CRM sync, payment locking, and WebRTC softphone code in production at Founderscart, after earlier part-time full-stack and pipeline work at Bootstrap Digital Solutions.
-          </p>
-          <p>
-            Most bugs worth remembering came from timing and shared state: browser tabs closing mid-sync, pre-hangup call records carrying future timestamps, and N+1 calendar loops across shared staff availability. Building small Go systems on my own machine is how I reproduce lock contention, stale writes, and memory churn with numbers attached.
+            Across 1.8 years at Founderscart and Bootstrap Digital Solutions, I owned appointment scheduling, enterprise CRM sync, Stripe locking, and WebRTC softphone code in production. Outside work, I write Go services and concurrency drills to reproduce stale writes, lock contention, and <code>SIGKILL</code> crashes with measurable invariants.
           </p>
         </div>
 
         <div class="proof-strip" aria-label="Selected production and benchmark figures">
           <div class="proof-item">
-            <div class="proof-value">3.8s to 85-160ms</div>
-            <div class="proof-label">Month calendar availability (30 SQL queries reduced to 1)</div>
+            <div class="proof-origin">Prod · Founderscart</div>
+            <div class="proof-value">3.8s → 85–160ms</div>
+            <div class="proof-label">Month calendar availability (30 SQL queries cut to 1)</div>
           </div>
           <div class="proof-item">
+            <div class="proof-origin">Prod · Founderscart</div>
             <div class="proof-value">241 / 241 proved</div>
             <div class="proof-label">Isolated 8% silent call-loss bug (279 of 3,237 calls)</div>
           </div>
           <div class="proof-item">
+            <div class="proof-origin">Lab · k6 &amp; go -race</div>
             <div class="proof-value">1,677 req/s · 0 races</div>
-            <div class="proof-label">Verified across Holdfast k6 runs and Hermes race tests</div>
+            <div class="proof-label">Holdfast k6 load, Hermes 100k hops &amp; Spool 4 SIGKILL gates</div>
           </div>
         </div>
       </section>
@@ -71,7 +95,7 @@
       <section id="experience" class="section">
         <div class="section-kicker">02 · Experience</div>
         <h2 class="section-heading">Production work</h2>
-        <p class="section-intro">Systems owned end-to-end, constraints discovered in production, and fixes verified on live traffic.</p>
+        <p class="section-intro">Systems owned end-to-end, constraints isolated in production, and fixes verified on live traffic.</p>
 
         <div class="role-block">
           <div class="role-header">
@@ -79,56 +103,91 @@
               <span class="role-title">Full Stack Developer</span>
               <span class="role-place"> · Founderscart, Delhi</span>
             </div>
-            <span class="role-dates">May 2025 to Oct 2026</span>
+            <span class="role-dates">May 2025 – Oct 2026</span>
           </div>
 
           <div class="entry">
             <div class="entry-head">
               <h3 class="entry-title">Appointment Scheduling Engine</h3>
+              <span class="scope-tag scope-tag--prod">Prod · Live Traffic</span>
             </div>
             <div class="entry-meta">Node.js · Express · Next.js · React · MySQL · Redis · Docker</div>
-            <p>
-              In a multi-service booking calendar, a worker can belong to several services, so a booking under Service A blocks that person on Service B. Checking availability per candidate slot created an N+1 query loop across a 30-day calendar.
-            </p>
-            <p>
-              I replaced 30 raw SQL queries with 1 batched month fetch matched in memory across Express REST APIs, Next.js, and payment webhooks, cutting warm load time from 3.8s to 85-160ms (~2s cold).
-            </p>
+            <dl class="pfp-grid">
+              <div class="pfp-row">
+                <dt class="pfp-label">Problem</dt>
+                <dd class="pfp-text">Shared staff belonged to multiple services, so checking availability per candidate slot created an N+1 SQL loop across a 30-day calendar.</dd>
+              </div>
+              <div class="pfp-row">
+                <dt class="pfp-label">Fix</dt>
+                <dd class="pfp-text">Replaced 30 raw SQL queries with 1 batched month fetch matched in memory across Express REST APIs, Next.js, and payment webhooks.</dd>
+              </div>
+              <div class="pfp-row">
+                <dt class="pfp-label pfp-label--proof">Proof</dt>
+                <dd class="pfp-text">Cut warm calendar load time from 3.8s down to 85–160ms (~2s cold).</dd>
+              </div>
+            </dl>
           </div>
 
           <div class="entry">
             <div class="entry-head">
               <h3 class="entry-title">Enterprise CRM Sync &amp; 8% Silent Call-Loss Fix</h3>
+              <span class="scope-tag scope-tag--prod">Prod · Live Traffic</span>
             </div>
             <div class="entry-meta">TypeScript · Node.js · Fastify · Drizzle ORM · MariaDB · Vitest</div>
-            <p>
-              I shipped CTI integrations (click-to-dial and screen-pop) for Zoho in enterprise production, plus Salesforce Open CTI, Pipedrive, and monday.com. Moving sync out of browser sessions into a 60s server-side worker stopped logs from pausing when tabs closed, and isolated a 20-row/family cursor ceiling.
-            </p>
-            <p>
-              A separate audit found 279 of 3,237 calls (8%) silently dropped because pre-hangup records sent future <code>start + duration</code> timestamps that CRM APIs rejected. After proving clean separation (241/241 failed calls vs. 0 of 2,024 synced), I shipped an end-time hold gate to hold records until hangup.
-            </p>
+            <dl class="pfp-grid">
+              <div class="pfp-row">
+                <dt class="pfp-label">Problem</dt>
+                <dd class="pfp-text">Browser-bound sync paused on tab close behind a 20-row/family cursor ceiling, and 279 of 3,237 calls (8%) silently dropped because pre-hangup records sent future <code>start + duration</code> timestamps that CRM APIs rejected.</dd>
+              </div>
+              <div class="pfp-row">
+                <dt class="pfp-label">Fix</dt>
+                <dd class="pfp-text">Shipped CTI integrations for Zoho in production plus Salesforce Open CTI, Pipedrive, and monday.com; moved sync to a 60s server-side worker, isolated the cursor limit, and added an end-time hold gate until hangup.</dd>
+              </div>
+              <div class="pfp-row">
+                <dt class="pfp-label pfp-label--proof">Proof</dt>
+                <dd class="pfp-text">241 / 241 failed call records cleanly separated against 0 of 2,024 synced calls.</dd>
+              </div>
+            </dl>
           </div>
 
           <div class="entry">
             <div class="entry-head">
               <h3 class="entry-title">Transactional Delivery Payments</h3>
+              <span class="scope-tag scope-tag--prod">Prod · Live Traffic</span>
             </div>
             <div class="entry-meta">Node.js · Express · MySQL · React · React Native · Stripe</div>
-            <p>
-              On a multi-store delivery platform, concurrent order cancellations raced against Stripe payment capture. I serialized authorize-then-capture using MySQL <code>SELECT ... FOR UPDATE</code>, committing paid state inside the transaction while keeping Stripe HTTP calls outside with an expiry sweeper.
-            </p>
+            <dl class="pfp-grid">
+              <div class="pfp-row">
+                <dt class="pfp-label">Problem</dt>
+                <dd class="pfp-text">On a multi-store delivery platform, concurrent order cancellations raced against Stripe payment capture.</dd>
+              </div>
+              <div class="pfp-row">
+                <dt class="pfp-label">Fix</dt>
+                <dd class="pfp-text">Serialized authorize-then-capture using MySQL <code>SELECT ... FOR UPDATE</code>, committing paid state inside the DB transaction while keeping Stripe HTTP calls outside behind an expiry sweeper.</dd>
+              </div>
+            </dl>
           </div>
 
           <div class="entry">
             <div class="entry-head">
               <h3 class="entry-title">WebRTC MV3 Softphone, PJSIP Proof &amp; Storefronts</h3>
+              <span class="scope-tag scope-tag--prod">Prod · 5 Marketplaces</span>
             </div>
             <div class="entry-meta">JavaScript · WebRTC · Chrome MV3 · C++/PJSIP · React Router · Prisma · Shopify API</div>
-            <p>
-              Published a Chrome Web Store MV3 softphone that intercepts <code>tel:</code> and <code>callto:</code> links inside third-party CRM frames, and overturned an Apple App Store rejection with a sandbox entitlement test isolating native PJSIP sockets.
-            </p>
-            <p>
-              Also delivered an embedded Shopify webhook app covered by 203 Vitest specs, cross-platform SIP softphones on mobile and C++ desktop, and BuddyOnStage across 5 marketplaces (Chrome, Apple, Play, AppExchange, and Zoho).
-            </p>
+            <dl class="pfp-grid">
+              <div class="pfp-row">
+                <dt class="pfp-label">Problem</dt>
+                <dd class="pfp-text">CRMs without telephony widgets blocked softphone embeds, and Apple App Store review rejected native PJSIP socket behavior.</dd>
+              </div>
+              <div class="pfp-row">
+                <dt class="pfp-label">Fix</dt>
+                <dd class="pfp-text">Published a Chrome MV3 extension intercepting <code>tel:</code> and <code>callto:</code> links inside third-party frames, isolated PJSIP sockets with a sandbox entitlement test, and shipped an embedded Shopify webhook app plus BuddyOnStage across mobile and C++ desktop.</dd>
+              </div>
+              <div class="pfp-row">
+                <dt class="pfp-label pfp-label--proof">Proof</dt>
+                <dd class="pfp-text">Overturned Apple rejection, covered Shopify webhooks with 203 Vitest specs, and shipped across Chrome, Apple, Play, AppExchange, and Zoho.</dd>
+              </div>
+            </dl>
           </div>
         </div>
 
@@ -138,32 +197,70 @@
               <span class="role-title">Full Stack &amp; Backend Developer (Part-time)</span>
               <span class="role-place"> · Bootstrap Digital Solutions, Delhi</span>
             </div>
-            <span class="role-dates">Nov 2022 to Feb 2023 &amp; Oct 2023 to Jan 2024</span>
+            <span class="role-dates">Nov 2022 – Feb 2023 &amp; Oct 2023 – Jan 2024</span>
           </div>
 
           <div class="entry">
+            <div class="entry-head">
+              <h3 class="entry-title">MERN Platform &amp; 1M+ Lead-Data Pipeline</h3>
+              <span class="scope-tag scope-tag--prod">Prod · Team Lead</span>
+            </div>
             <div class="entry-meta">MongoDB · Express · React · Node.js · AppScript · Docker · Nginx · GitHub Actions</div>
-            <p>
-              From Oct 2023 to Jan 2024, I led a 4-member team building a MERN course, client-tracking, and merchandise platform deployed on Digital Ocean with Docker, Nginx, and GitHub Actions CI/CD.
-            </p>
-            <p>
-              Earlier (Nov 2022 to Feb 2023), I maintained and tuned a 1M+ record lead-data pipeline in Node.js and AppScript alongside automated WhatsApp API messaging workflows for client campaigns.
-            </p>
+            <dl class="pfp-grid">
+              <div class="pfp-row">
+                <dt class="pfp-label">Fix</dt>
+                <dd class="pfp-text">From Oct 2023 to Jan 2024, led a 4-member team building a MERN course, client-tracking, and merchandise platform deployed on Digital Ocean with Docker, Nginx, and GitHub Actions CI/CD.</dd>
+              </div>
+              <div class="pfp-row">
+                <dt class="pfp-label pfp-label--proof">Scale</dt>
+                <dd class="pfp-text">From Nov 2022 to Feb 2023, maintained and tuned a 1M+ record lead-data pipeline in Node.js and AppScript alongside automated WhatsApp API messaging workflows.</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </section>
 
       <section id="systems" class="section">
         <div class="section-kicker">03 · Systems</div>
-        <h2 class="section-heading">Benchmarked Go &amp; full-stack projects</h2>
-        <p class="section-intro">Built to measure correctness, lock contention, memory layout, and deterministic validation under failure.</p>
+        <h2 class="section-heading">Benchmarked Go &amp; full-stack systems</h2>
+        <p class="section-intro">Self-built projects tested for correctness, lock contention, crash recovery, memory layout, and deterministic validation under failure.</p>
 
-        <article class="system-entry entry">
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (7)</button>
+          <button type="button" class="filter-btn" data-filter="systems" aria-pressed="false">Distributed &amp; Systems (4)</button>
+          <button type="button" class="filter-btn" data-filter="drills" aria-pressed="false">Go Concurrency Drills (2)</button>
+          <button type="button" class="filter-btn" data-filter="fullstack" aria-pressed="false">Full-Stack (1)</button>
+        </div>
+
+        <h3 class="systems-group-title" data-group="systems">Distributed &amp; concurrency systems</h3>
+
+        <article class="system-entry entry" data-category="systems">
           <div class="entry-head">
-            <h3 class="entry-title">Holdfast</h3>
-            <a href="https://github.com/devjoshixo/holdfast" target="_blank" rel="noopener noreferrer" class="entry-link">github.com/devjoshixo/holdfast</a>
+            <h3 class="entry-title">Holdfast <span class="scope-tag">Self-Built · Go</span></h3>
+            <a href="https://github.com/devjoshixo/holdfast" target="_blank" rel="noopener noreferrer" class="entry-link">github.com/devjoshixo/holdfast ↗</a>
           </div>
           <div class="entry-meta">Go · PostgreSQL 16 · Nginx · Docker · k6</div>
+          <figure class="arch-flow" aria-label="Holdfast request and concurrency flow">
+            <svg viewBox="0 0 640 66" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="18" width="114" height="32" rx="6" fill="#151a22" stroke="#2d3646"/>
+              <text x="61" y="38" text-anchor="middle" fill="#eef2f6" font-family="JetBrains Mono, monospace" font-size="11">k6 / Clients</text>
+              <line x1="118" y1="34" x2="174" y2="34" stroke="#8d98a8" stroke-width="1.2"/>
+              <polygon points="174,34 168,30.5 168,37.5" fill="#8d98a8"/>
+              <text x="146" y="13" text-anchor="middle" fill="#8d98a8" font-family="JetBrains Mono, monospace" font-size="9.5">1,677/s</text>
+              <rect x="176" y="18" width="108" height="32" rx="6" fill="#151a22" stroke="#2d3646"/>
+              <text x="230" y="38" text-anchor="middle" fill="#eef2f6" font-family="JetBrains Mono, monospace" font-size="11">Nginx</text>
+              <line x1="284" y1="34" x2="340" y2="34" stroke="#8d98a8" stroke-width="1.2"/>
+              <polygon points="340,34 334,30.5 334,37.5" fill="#8d98a8"/>
+              <text x="312" y="13" text-anchor="middle" fill="#8d98a8" font-family="JetBrains Mono, monospace" font-size="9.5">50 VUs</text>
+              <rect x="342" y="18" width="128" height="32" rx="6" fill="#151a22" stroke="#60a5fa" stroke-width="1.5"/>
+              <text x="406" y="38" text-anchor="middle" fill="#eef2f6" font-family="JetBrains Mono, monospace" font-size="11">3x Go Replicas</text>
+              <line x1="470" y1="34" x2="524" y2="34" stroke="#8d98a8" stroke-width="1.2"/>
+              <polygon points="524,34 518,30.5 518,37.5" fill="#8d98a8"/>
+              <text x="497" y="13" text-anchor="middle" fill="#60a5fa" font-family="JetBrains Mono, monospace" font-size="9.5">CAS / lock</text>
+              <rect x="526" y="18" width="110" height="32" rx="6" fill="#151a22" stroke="#2d3646"/>
+              <text x="581" y="38" text-anchor="middle" fill="#eef2f6" font-family="JetBrains Mono, monospace" font-size="11">Postgres 16</text>
+            </svg>
+          </figure>
           <div class="proof-strip">
             <div class="proof-item">
               <div class="proof-value">1,677 req/s</div>
@@ -179,19 +276,89 @@
             </div>
           </div>
           <p>
-            Seat-booking backend tested behind Nginx, 3 Go replicas, and PostgreSQL 16 to prevent overselling across duplicate retries and burst load.
+            Seat-booking backend tested behind Nginx, 3 Go replicas, and PostgreSQL 16 to stop overselling across duplicate retries and burst traffic.
           </p>
           <p>
             Benchmarked compare-and-swap, unique constraints, and row locks across 30,000 skewed requests: row locks led at 10k seats (2.63s p99) and degraded to 3.77s at 10 seats, while CAS improved from 4.67s to 2.03s via single-read exit.
           </p>
         </article>
 
-        <article class="system-entry entry">
+        <article class="system-entry entry" data-category="systems">
           <div class="entry-head">
-            <h3 class="entry-title">Hermes</h3>
-            <a href="https://github.com/devjoshixo/Hermes" target="_blank" rel="noopener noreferrer" class="entry-link">github.com/devjoshixo/Hermes</a>
+            <h3 class="entry-title">Spool <span class="scope-tag">Self-Built · Go</span></h3>
+            <a href="https://github.com/devjoshixo/spool-DAG" target="_blank" rel="noopener noreferrer" class="entry-link">github.com/devjoshixo/spool-DAG ↗</a>
+          </div>
+          <div class="entry-meta">Go · SQLite WAL · Prometheus · Grafana · pprof</div>
+          <figure class="arch-flow" aria-label="Spool DAG validation, lease fencing, and observability flow">
+            <svg viewBox="0 0 640 66" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="18" width="114" height="32" rx="6" fill="#151a22" stroke="#2d3646"/>
+              <text x="61" y="38" text-anchor="middle" fill="#eef2f6" font-family="JetBrains Mono, monospace" font-size="11">Kahn Validate</text>
+              <line x1="118" y1="34" x2="174" y2="34" stroke="#8d98a8" stroke-width="1.2"/>
+              <polygon points="174,34 168,30.5 168,37.5" fill="#8d98a8"/>
+              <text x="146" y="13" text-anchor="middle" fill="#8d98a8" font-family="JetBrains Mono, monospace" font-size="9.5">DAG store</text>
+              <rect x="176" y="18" width="108" height="32" rx="6" fill="#151a22" stroke="#2d3646"/>
+              <text x="230" y="38" text-anchor="middle" fill="#eef2f6" font-family="JetBrains Mono, monospace" font-size="11">Worker Pool</text>
+              <line x1="284" y1="34" x2="340" y2="34" stroke="#8d98a8" stroke-width="1.2"/>
+              <polygon points="340,34 334,30.5 334,37.5" fill="#8d98a8"/>
+              <text x="312" y="13" text-anchor="middle" fill="#60a5fa" font-family="JetBrains Mono, monospace" font-size="9.5">fence_token</text>
+              <rect x="342" y="18" width="128" height="32" rx="6" fill="#151a22" stroke="#60a5fa" stroke-width="1.5"/>
+              <text x="406" y="38" text-anchor="middle" fill="#eef2f6" font-family="JetBrains Mono, monospace" font-size="11">SQLite WAL</text>
+              <line x1="470" y1="34" x2="524" y2="34" stroke="#8d98a8" stroke-width="1.2"/>
+              <polygon points="524,34 518,30.5 518,37.5" fill="#8d98a8"/>
+              <text x="497" y="13" text-anchor="middle" fill="#8d98a8" font-family="JetBrains Mono, monospace" font-size="9.5">expired</text>
+              <rect x="526" y="18" width="110" height="32" rx="6" fill="#151a22" stroke="#2d3646"/>
+              <text x="581" y="38" text-anchor="middle" fill="#eef2f6" font-family="JetBrains Mono, monospace" font-size="11">Saga / DLQ</text>
+            </svg>
+          </figure>
+          <div class="proof-strip">
+            <div class="proof-item">
+              <div class="proof-value">4 SIGKILL gates</div>
+              <div class="proof-label">Child OS process kills at claim, handler &amp; reaper points</div>
+            </div>
+            <div class="proof-item">
+              <div class="proof-value">1,000-seed sim</div>
+              <div class="proof-label">context.Cancel restarts + injected clock skew</div>
+            </div>
+            <div class="proof-item">
+              <div class="proof-value">0 data races</div>
+              <div class="proof-label">go test -count=1 -race across all 4 packages</div>
+            </div>
+          </div>
+          <p>
+            DAG workflow engine and worker pool written in Go and backed by SQLite in WAL mode. Before persisting a workflow, <code>validate.go</code> runs Kahn's algorithm to catch cycles and missing handlers; ready steps execute in parallel with <code>DrainOnFail</code> sibling draining and panic-to-error recovery.
+          </p>
+          <p>
+            Workers claim ready steps inside <code>BEGIN IMMEDIATE</code> transactions, renew leases via heartbeats, and protect writes with a <code>fence_token</code> so a stalled worker cannot overwrite an expired lease. <code>ReapExpiredLeases</code> retries expired steps with equal-jitter exponential backoff, routes exhausted or <code>NonRetryable</code> steps to <code>dlq</code>, and runs saga compensations in reverse dependency order, while <code>spool/obs</code> scrapes read-only counts (<code>PRAGMA query_only=ON</code>) on <code>/metrics</code> without blocking worker commits.
+          </p>
+        </article>
+
+        <article class="system-entry entry" data-category="systems">
+          <div class="entry-head">
+            <h3 class="entry-title">Hermes <span class="scope-tag">Self-Built · Go</span></h3>
+            <a href="https://github.com/devjoshixo/Hermes" target="_blank" rel="noopener noreferrer" class="entry-link">github.com/devjoshixo/Hermes ↗</a>
           </div>
           <div class="entry-meta">Go · WebSockets · Uber H3 · Race Detector</div>
+          <figure class="arch-flow" aria-label="Hermes WebSocket ingest and lock-striped H3 matching flow">
+            <svg viewBox="0 0 640 66" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="18" width="114" height="32" rx="6" fill="#151a22" stroke="#2d3646"/>
+              <text x="61" y="38" text-anchor="middle" fill="#eef2f6" font-family="JetBrains Mono, monospace" font-size="11">10k WS Pings</text>
+              <line x1="118" y1="34" x2="174" y2="34" stroke="#8d98a8" stroke-width="1.2"/>
+              <polygon points="174,34 168,30.5 168,37.5" fill="#8d98a8"/>
+              <text x="146" y="13" text-anchor="middle" fill="#8d98a8" font-family="JetBrains Mono, monospace" font-size="9.5">512B buf</text>
+              <rect x="176" y="18" width="108" height="32" rx="6" fill="#151a22" stroke="#2d3646"/>
+              <text x="230" y="38" text-anchor="middle" fill="#eef2f6" font-family="JetBrains Mono, monospace" font-size="11">16 Workers</text>
+              <line x1="284" y1="34" x2="340" y2="34" stroke="#8d98a8" stroke-width="1.2"/>
+              <polygon points="340,34 334,30.5 334,37.5" fill="#8d98a8"/>
+              <text x="312" y="13" text-anchor="middle" fill="#60a5fa" font-family="JetBrains Mono, monospace" font-size="9.5">cell &amp; 63</text>
+              <rect x="342" y="18" width="128" height="32" rx="6" fill="#151a22" stroke="#60a5fa" stroke-width="1.5"/>
+              <text x="406" y="38" text-anchor="middle" fill="#eef2f6" font-family="JetBrains Mono, monospace" font-size="11">64 Stripe Locks</text>
+              <line x1="470" y1="34" x2="524" y2="34" stroke="#8d98a8" stroke-width="1.2"/>
+              <polygon points="524,34 518,30.5 518,37.5" fill="#8d98a8"/>
+              <text x="497" y="13" text-anchor="middle" fill="#8d98a8" font-family="JetBrains Mono, monospace" font-size="9.5">1:1 match</text>
+              <rect x="526" y="18" width="110" height="32" rx="6" fill="#151a22" stroke="#2d3646"/>
+              <text x="581" y="38" text-anchor="middle" fill="#eef2f6" font-family="JetBrains Mono, monospace" font-size="11">CAS + Flight</text>
+            </svg>
+          </figure>
           <div class="proof-strip">
             <div class="proof-item">
               <div class="proof-value">100,000 hops</div>
@@ -214,12 +381,33 @@
           </p>
         </article>
 
-        <article class="system-entry entry">
+        <article class="system-entry entry" data-category="systems">
           <div class="entry-head">
-            <h3 class="entry-title">Go Rate Limiter</h3>
-            <a href="https://github.com/devjoshixo/Go-Rate-Limiter" target="_blank" rel="noopener noreferrer" class="entry-link">github.com/devjoshixo/Go-Rate-Limiter</a>
+            <h3 class="entry-title">Go Rate Limiter <span class="scope-tag">Self-Built · Stdlib Go</span></h3>
+            <a href="https://github.com/devjoshixo/Go-Rate-Limiter" target="_blank" rel="noopener noreferrer" class="entry-link">github.com/devjoshixo/Go-Rate-Limiter ↗</a>
           </div>
           <div class="entry-meta">Go 1.23 · net/http · Standard Library Only</div>
+          <figure class="arch-flow" aria-label="Go Rate Limiter hot path and intrusive LRU eviction flow">
+            <svg viewBox="0 0 640 66" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="18" width="114" height="32" rx="6" fill="#151a22" stroke="#2d3646"/>
+              <text x="61" y="38" text-anchor="middle" fill="#eef2f6" font-family="JetBrains Mono, monospace" font-size="11">HTTP Request</text>
+              <line x1="118" y1="34" x2="174" y2="34" stroke="#8d98a8" stroke-width="1.2"/>
+              <polygon points="174,34 168,30.5 168,37.5" fill="#8d98a8"/>
+              <text x="146" y="13" text-anchor="middle" fill="#8d98a8" font-family="JetBrains Mono, monospace" font-size="9.5">peer IP</text>
+              <rect x="176" y="18" width="108" height="32" rx="6" fill="#151a22" stroke="#2d3646"/>
+              <text x="230" y="38" text-anchor="middle" fill="#eef2f6" font-family="JetBrains Mono, monospace" font-size="11">Middleware</text>
+              <line x1="284" y1="34" x2="340" y2="34" stroke="#8d98a8" stroke-width="1.2"/>
+              <polygon points="340,34 334,30.5 334,37.5" fill="#8d98a8"/>
+              <text x="312" y="13" text-anchor="middle" fill="#60a5fa" font-family="JetBrains Mono, monospace" font-size="9.5">0 allocs</text>
+              <rect x="342" y="18" width="128" height="32" rx="6" fill="#151a22" stroke="#60a5fa" stroke-width="1.5"/>
+              <text x="406" y="38" text-anchor="middle" fill="#eef2f6" font-family="JetBrains Mono, monospace" font-size="11">Bucket / Log</text>
+              <line x1="470" y1="34" x2="524" y2="34" stroke="#8d98a8" stroke-width="1.2"/>
+              <polygon points="524,34 518,30.5 518,37.5" fill="#8d98a8"/>
+              <text x="497" y="13" text-anchor="middle" fill="#8d98a8" font-family="JetBrains Mono, monospace" font-size="9.5">429 pin</text>
+              <rect x="526" y="18" width="110" height="32" rx="6" fill="#151a22" stroke="#2d3646"/>
+              <text x="581" y="38" text-anchor="middle" fill="#eef2f6" font-family="JetBrains Mono, monospace" font-size="11">1M LRU Cap</text>
+            </svg>
+          </figure>
           <div class="proof-strip">
             <div class="proof-item">
               <div class="proof-value">100.0% coverage</div>
@@ -242,12 +430,133 @@
           </p>
         </article>
 
-        <article class="system-entry entry">
+        <h3 class="systems-group-title" data-group="drills">Concurrency drills &amp; full-stack tooling</h3>
+
+        <article class="system-entry entry" data-category="drills">
           <div class="entry-head">
-            <h3 class="entry-title">Interview Prep Kit</h3>
-            <a href="https://interview-prep-kit-sigma.vercel.app" target="_blank" rel="noopener noreferrer" class="entry-link">interview-prep-kit-sigma.vercel.app</a>
+            <h3 class="entry-title">Multi-Floor Parking Lot <span class="scope-tag">Self-Built · Go</span></h3>
+            <a href="https://github.com/devjoshixo/parking-lot-go" target="_blank" rel="noopener noreferrer" class="entry-link">github.com/devjoshixo/parking-lot-go ↗</a>
+          </div>
+          <div class="entry-meta">Go · sync.Mutex · Concurrency &amp; Benchmarks</div>
+          <figure class="arch-flow" aria-label="Parking Lot plate reservation, per-floor lock scan, and rollback flow">
+            <svg viewBox="0 0 640 66" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="18" width="114" height="32" rx="6" fill="#151a22" stroke="#2d3646"/>
+              <text x="61" y="38" text-anchor="middle" fill="#eef2f6" font-family="JetBrains Mono, monospace" font-size="11">48 Workers</text>
+              <line x1="118" y1="34" x2="174" y2="34" stroke="#8d98a8" stroke-width="1.2"/>
+              <polygon points="174,34 168,30.5 168,37.5" fill="#8d98a8"/>
+              <text x="146" y="13" text-anchor="middle" fill="#8d98a8" font-family="JetBrains Mono, monospace" font-size="9.5">reserve</text>
+              <rect x="176" y="18" width="108" height="32" rx="6" fill="#151a22" stroke="#2d3646"/>
+              <text x="230" y="38" text-anchor="middle" fill="#eef2f6" font-family="JetBrains Mono, monospace" font-size="11">Parking.mu</text>
+              <line x1="284" y1="34" x2="340" y2="34" stroke="#8d98a8" stroke-width="1.2"/>
+              <polygon points="340,34 334,30.5 334,37.5" fill="#8d98a8"/>
+              <text x="312" y="13" text-anchor="middle" fill="#60a5fa" font-family="JetBrains Mono, monospace" font-size="9.5">1 floor/lock</text>
+              <rect x="342" y="18" width="128" height="32" rx="6" fill="#151a22" stroke="#60a5fa" stroke-width="1.5"/>
+              <text x="406" y="38" text-anchor="middle" fill="#eef2f6" font-family="JetBrains Mono, monospace" font-size="11">Floor.mu Scan</text>
+              <line x1="470" y1="34" x2="524" y2="34" stroke="#8d98a8" stroke-width="1.2"/>
+              <polygon points="524,34 518,30.5 518,37.5" fill="#8d98a8"/>
+              <text x="497" y="13" text-anchor="middle" fill="#8d98a8" font-family="JetBrains Mono, monospace" font-size="9.5">1/3 quota</text>
+              <rect x="526" y="18" width="110" height="32" rx="6" fill="#151a22" stroke="#2d3646"/>
+              <text x="581" y="38" text-anchor="middle" fill="#eef2f6" font-family="JetBrains Mono, monospace" font-size="11">Commit / Undo</text>
+            </svg>
+          </figure>
+          <div class="proof-strip">
+            <div class="proof-item">
+              <div class="proof-value">803 vehicles · 0 leaks</div>
+              <div class="proof-label">48 workers in 1.05s rush-hour simulation (₹16,755)</div>
+            </div>
+            <div class="proof-item">
+              <div class="proof-value">2,035 ns/op</div>
+              <div class="proof-label">599,787 ops, 230 B/op across 8 floors x 60 spots</div>
+            </div>
+            <div class="proof-item">
+              <div class="proof-value">12 / 12 PASS</div>
+              <div class="proof-label">go test -race with 1/3 overflow cap &amp; rollback</div>
+            </div>
+          </div>
+          <p>
+            Thread-safe in-memory parking allocator splitting state between <code>Parking.mu</code> (active plates, tickets, and ticket IDs) and per-floor <code>sync.Mutex</code> locks so spot scans never hold a global lock.
+          </p>
+          <p>
+            <code>Park</code> reserves the plate first, scans floors one lock at a time for an exact <code>SpotType</code> match, falls back to a <code>count / 3</code> per-floor overflow cap (<code>TwoWheeler</code> into <code>Car</code>, <code>Car</code> into <code>Truck</code>), and rolls back <code>activePlates</code> if the lot is full. <code>Unpark</code> frees overflow counters and bills ceiling-hour slabs (<code>&lt;=6h</code> ₹15, <code>&lt;=12h</code> ₹25, <code>&gt;12h..24h</code> ₹30).
+          </p>
+        </article>
+
+        <article class="system-entry entry" data-category="drills">
+          <div class="entry-head">
+            <h3 class="entry-title">Multi-Level Cache <span class="scope-tag">Self-Built · Go</span></h3>
+            <a href="https://github.com/devjoshixo/multilevel-cache-go" target="_blank" rel="noopener noreferrer" class="entry-link">github.com/devjoshixo/multilevel-cache-go ↗</a>
+          </div>
+          <div class="entry-meta">Go · container/list · sync.Mutex</div>
+          <figure class="arch-flow" aria-label="Multi-Level Cache read lookup and upward promotion flow">
+            <svg viewBox="0 0 640 66" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="18" width="114" height="32" rx="6" fill="#151a22" stroke="#2d3646"/>
+              <text x="61" y="38" text-anchor="middle" fill="#eef2f6" font-family="JetBrains Mono, monospace" font-size="11">Get(key)</text>
+              <line x1="118" y1="34" x2="174" y2="34" stroke="#8d98a8" stroke-width="1.2"/>
+              <polygon points="174,34 168,30.5 168,37.5" fill="#8d98a8"/>
+              <text x="146" y="13" text-anchor="middle" fill="#8d98a8" font-family="JetBrains Mono, monospace" font-size="9.5">mu.Lock</text>
+              <rect x="176" y="18" width="108" height="32" rx="6" fill="#151a22" stroke="#2d3646"/>
+              <text x="230" y="38" text-anchor="middle" fill="#eef2f6" font-family="JetBrains Mono, monospace" font-size="11">L0 LRU</text>
+              <line x1="284" y1="34" x2="340" y2="34" stroke="#8d98a8" stroke-width="1.2"/>
+              <polygon points="340,34 334,30.5 334,37.5" fill="#8d98a8"/>
+              <text x="312" y="13" text-anchor="middle" fill="#8d98a8" font-family="JetBrains Mono, monospace" font-size="9.5">miss</text>
+              <rect x="342" y="18" width="128" height="32" rx="6" fill="#151a22" stroke="#60a5fa" stroke-width="1.5"/>
+              <text x="406" y="38" text-anchor="middle" fill="#eef2f6" font-family="JetBrains Mono, monospace" font-size="11">L1..Ln LFU</text>
+              <line x1="470" y1="34" x2="524" y2="34" stroke="#8d98a8" stroke-width="1.2"/>
+              <polygon points="524,34 518,30.5 518,37.5" fill="#8d98a8"/>
+              <text x="497" y="13" text-anchor="middle" fill="#60a5fa" font-family="JetBrains Mono, monospace" font-size="9.5">promote</text>
+              <rect x="526" y="18" width="110" height="32" rx="6" fill="#151a22" stroke="#2d3646"/>
+              <text x="581" y="38" text-anchor="middle" fill="#eef2f6" font-family="JetBrains Mono, monospace" font-size="11">0..index-1</text>
+            </svg>
+          </figure>
+          <div class="proof-strip">
+            <div class="proof-item">
+              <div class="proof-value">18 / 18 PASS</div>
+              <div class="proof-label">16 top-level tests + subtests under -race (1.104s)</div>
+            </div>
+            <div class="proof-item">
+              <div class="proof-value">O(1) LRU &amp; LFU</div>
+              <div class="proof-label">Frequency buckets with LRU tie-break eviction</div>
+            </div>
+            <div class="proof-item">
+              <div class="proof-value">1,090 → 2,513 L1 hits</div>
+              <div class="proof-label">Live concurrent Stats() snapshots (24 → 52 L2 hits)</div>
+            </div>
+          </div>
+          <p>
+            In-memory multi-level cache composing pluggable <code>LRUCache</code> and <code>LFU</code> layers behind a shared <code>Cache</code> interface synchronized by <code>sync.Mutex</code>.
+          </p>
+          <p>
+            <code>Put</code> writes through to all levels, while <code>Get</code> scans <code>L0..Ln</code> in order, updates per-level <code>Hits</code> and <code>Misses</code>, and promotes deeper hits upward into <code>0..index-1</code>. <code>LFU</code> maintains per-frequency doubly linked lists and advances <code>minFreq</code> only when the lowest bucket empties, evicting the least-recently-used key in that bucket.
+          </p>
+        </article>
+
+        <article class="system-entry entry" data-category="fullstack">
+          <div class="entry-head">
+            <h3 class="entry-title">Interview Prep Kit <span class="scope-tag">Self-Built · Full-Stack</span></h3>
+            <a href="https://interview-prep-kit-sigma.vercel.app" target="_blank" rel="noopener noreferrer" class="entry-link">interview-prep-kit-sigma.vercel.app ↗</a>
           </div>
           <div class="entry-meta">Next.js · TypeScript · MongoDB · Vitest</div>
+          <figure class="arch-flow" aria-label="Interview Prep Kit deterministic verification pipeline">
+            <svg viewBox="0 0 640 66" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="18" width="114" height="32" rx="6" fill="#151a22" stroke="#2d3646"/>
+              <text x="61" y="38" text-anchor="middle" fill="#eef2f6" font-family="JetBrains Mono, monospace" font-size="11">Target URL</text>
+              <line x1="118" y1="34" x2="174" y2="34" stroke="#8d98a8" stroke-width="1.2"/>
+              <polygon points="174,34 168,30.5 168,37.5" fill="#8d98a8"/>
+              <text x="146" y="13" text-anchor="middle" fill="#8d98a8" font-family="JetBrains Mono, monospace" font-size="9.5">SSRF guard</text>
+              <rect x="176" y="18" width="108" height="32" rx="6" fill="#151a22" stroke="#2d3646"/>
+              <text x="230" y="38" text-anchor="middle" fill="#eef2f6" font-family="JetBrains Mono, monospace" font-size="11">cheerio</text>
+              <line x1="284" y1="34" x2="340" y2="34" stroke="#8d98a8" stroke-width="1.2"/>
+              <polygon points="340,34 334,30.5 334,37.5" fill="#8d98a8"/>
+              <text x="312" y="13" text-anchor="middle" fill="#8d98a8" font-family="JetBrains Mono, monospace" font-size="9.5">JSON schema</text>
+              <rect x="342" y="18" width="128" height="32" rx="6" fill="#151a22" stroke="#60a5fa" stroke-width="1.5"/>
+              <text x="406" y="38" text-anchor="middle" fill="#eef2f6" font-family="JetBrains Mono, monospace" font-size="11">Set-Diff Gate</text>
+              <line x1="470" y1="34" x2="524" y2="34" stroke="#8d98a8" stroke-width="1.2"/>
+              <polygon points="524,34 518,30.5 518,37.5" fill="#8d98a8"/>
+              <text x="497" y="13" text-anchor="middle" fill="#60a5fa" font-family="JetBrains Mono, monospace" font-size="9.5">verified</text>
+              <rect x="526" y="18" width="110" height="32" rx="6" fill="#151a22" stroke="#2d3646"/>
+              <text x="581" y="38" text-anchor="middle" fill="#eef2f6" font-family="JetBrains Mono, monospace" font-size="11">MongoDB UI</text>
+            </svg>
+          </figure>
           <div class="proof-strip">
             <div class="proof-item">
               <div class="proof-value">61 unit tests</div>
@@ -308,11 +617,11 @@
           </div>
           <div class="spec-row">
             <dt>Databases &amp; ORMs</dt>
-            <dd>PostgreSQL, MySQL, MariaDB, MongoDB, Redis, Drizzle ORM, Prisma</dd>
+            <dd>PostgreSQL, MySQL, MariaDB, SQLite (WAL), MongoDB, Redis, Drizzle ORM, Prisma</dd>
           </div>
           <div class="spec-row">
             <dt>Infra &amp; Testing</dt>
-            <dd>Docker, Nginx, Digital Ocean, GitHub Actions CI/CD, Vitest, k6</dd>
+            <dd>Docker, Nginx, Digital Ocean, GitHub Actions CI/CD, Prometheus, Grafana, k6, Vitest, Go -race &amp; pprof</dd>
           </div>
           <div class="spec-row">
             <dt>Integrations</dt>
@@ -342,31 +651,50 @@
       var sections = Array.from(links).map(function (link) {
         return document.querySelector(link.getAttribute('href'));
       }).filter(Boolean);
-      if (!('IntersectionObserver' in window) || !sections.length) return;
 
-      var setActive = function (id) {
-        links.forEach(function (link) {
-          if (link.getAttribute('href') === '#' + id) {
-            link.setAttribute('aria-current', 'location');
-          } else {
-            link.removeAttribute('aria-current');
+      if ('IntersectionObserver' in window && sections.length) {
+        var setActive = function (id) {
+          links.forEach(function (link) {
+            if (link.getAttribute('href') === '#' + id) {
+              link.setAttribute('aria-current', 'location');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          });
+        };
+
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) setActive(entry.target.id);
+          });
+        }, { rootMargin: '-18% 0px -55% 0px', threshold: 0 });
+
+        sections.forEach(function (sec) { observer.observe(sec); });
+
+        window.addEventListener('scroll', function () {
+          if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+            setActive(sections[sections.length - 1].id);
           }
+        }, { passive: true });
+      }
+
+      var filterBtns = document.querySelectorAll('.filter-btn[data-filter]');
+      var systemCards = document.querySelectorAll('.system-entry[data-category]');
+      var groupTitles = document.querySelectorAll('.systems-group-title[data-group]');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+          systemCards.forEach(function (card) {
+            card.hidden = target !== 'all' && card.getAttribute('data-category') !== target;
+          });
+          groupTitles.forEach(function (title) {
+            title.hidden = target !== 'all';
+          });
         });
-      };
-
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      }, { rootMargin: '-18% 0px -55% 0px', threshold: 0 });
-
-      sections.forEach(function (sec) { observer.observe(sec); });
-
-      window.addEventListener('scroll', function () {
-        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
-          setActive(sections[sections.length - 1].id);
-        }
-      }, { passive: true });
+      });
     })();
   </script>
 </body>
